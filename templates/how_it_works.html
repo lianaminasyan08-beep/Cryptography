@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h2 class="text-center mb-4">Discrete Math in Our Secret Chat</h2>
+
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">1. Sets for Recipients</h5>
+                </div>
+                <div class="card-body">
+                    <p>In this system, each message has a **set of recipients**. When a user sends a message, they define a subset of all registered users who are allowed to see the message. The application uses set membership to decide whether a logged-in user should be able to view and decrypt a specific message.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">2. Modular Arithmetic for Encryption</h5>
+                </div>
+                <div class="card-body">
+                    <p>We use the **XOR cipher** for encryption. XOR (Exclusive OR) is equivalent to **addition modulo 2** on each bit of the character's binary representation. To encrypt a message with a shorter key, we use modular arithmetic to repeat the key: the i-th character of the message is XORed with the (i mod |key|)-th character of the key.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">3. Combinatorics for Key Space</h5>
+                </div>
+                <div class="card-body">
+                    <p>When a new user registers, the system generates a random 16-character encryption key from a set of 62 possible characters (A-Z, a-z, 0-9). According to combinatorics, the total number of possible keys (the **key space**) is 62^16. This massive number of possibilities makes it extremely difficult for an unauthorized person to guess a user's key by chance.</p>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="{{ url_for('chat') }}" class="btn btn-dark">Back to Chat</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
